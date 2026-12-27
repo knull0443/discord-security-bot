@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-## MIT license in plain English
-
-- You can use this code for personal or commercial projects.
-- You can modify it and share or sell your version.
-- If you distribute copies or substantial portions, keep the copyright notice and license text.
-- The software comes without a warranty.
