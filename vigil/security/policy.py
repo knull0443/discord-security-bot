@@ -129,7 +129,7 @@ class PolicyService:
 
         me = guild.me
         if me is None or target_member.top_role.position >= me.top_role.position:
-            return False, "Target's highest role is above or equal to the bot's highest role."
+            return False, "My highest role must be above this member’s highest role to moderate them."
 
         actor_is_owner = actor.id == guild.owner_id
         if not actor_is_owner and actor.top_role.position <= target_member.top_role.position:

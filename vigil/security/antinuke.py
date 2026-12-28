@@ -91,17 +91,17 @@ class AntiNukeService:
         if claim and not self.bot.audit.claim(entry.id):
             return
         executor = entry.user
-        if executor is None:
+        if executor_id is None:
             return
-        if self.bot.user is not None and executor.id == self.bot.user.id:
+        if self.bot.user is not None and executor_id == self.bot.user.id:
             return
-        if guild.me is not None and executor.id == guild.me.id:
+        if guild.me is not None and executor_id == guild.me.id:
             return
-        member = guild.get_member(executor.id)
+        member = guild.get_member(executor_id)
         if member is None:
             log.debug(
                 "Anti-nuke ignored %s in guild %s: executor %s is not a cached member",
-                action_key, guild.id, executor.id,
+                action_key, guild.id, executor_id,
             )
             return
         await self.process_manual_action(

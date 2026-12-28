@@ -10,7 +10,7 @@ from discord.ext import commands
 
 from vigil.commands.base import VigilCog, parse_snowflake
 from vigil.commands.configuration.common import build_action_config, policy_summary
-from vigil.core.defaults import ALL_ACTIONS, AUTOMOD_FILTER_NAMES, filter_key
+from vigil.core.defaults import ALL_ACTIONS, AUTOMOD_FILTER_NAMES, filter_key, PUNISHMENT_CHOICES
 from vigil.core.duration import format_duration
 from vigil.core.embeds import EmbedFactory
 from vigil.core.errors import NotFoundError, ValidationError
@@ -139,6 +139,10 @@ class AutoModCommands(VigilCog):
         description="Set one AutoMod filter: filter, threshold, reset window, punishment and optional duration.",
     )
     @commands.guild_only()
+    @app_commands.choices(
+        filter_name=[app_commands.Choice(name=value.replace("_", " ").title(), value=value) for value in AUTOMOD_FILTER_NAMES],
+        punishment=[app_commands.Choice(name=value, value=value) for value in PUNISHMENT_CHOICES],
+    )
     @app_commands.describe(
         filter_name="Filter to configure: invites, links, everyone, mentions, spam or caps.",
         threshold="How many matching messages within the window trigger the punishment (1–1000).",
@@ -170,12 +174,18 @@ class AutoModCommands(VigilCog):
 
     @automod.command(name="enable", description="Enable one AutoMod filter or all of them.")
     @commands.guild_only()
+    @app_commands.choices(
+        filter_name=[app_commands.Choice(name=value.replace("_", " ").title(), value=value) for value in (*AUTOMOD_FILTER_NAMES, "all")],
+    )
     @app_commands.describe(filter_name="Filter to enable (invites, links, everyone, mentions, spam, caps) or `all`.")
     async def automod_enable(self, ctx: commands.Context, filter_name: str) -> None:
         await self._set_enabled(ctx, filter_name, True)
 
     @automod.command(name="disable", description="Disable one AutoMod filter or all of them.")
     @commands.guild_only()
+    @app_commands.choices(
+        filter_name=[app_commands.Choice(name=value.replace("_", " ").title(), value=value) for value in (*AUTOMOD_FILTER_NAMES, "all")],
+    )
     @app_commands.describe(filter_name="Filter to disable (invites, links, everyone, mentions, spam, caps) or `all`.")
     async def automod_disable(self, ctx: commands.Context, filter_name: str) -> None:
         await self._set_enabled(ctx, filter_name, False)
@@ -229,6 +239,9 @@ class AutoModCommands(VigilCog):
 
     @automod.command(name="reset", description="Reset one AutoMod filter (or all of them) to the default values.")
     @commands.guild_only()
+    @app_commands.choices(
+        filter_name=[app_commands.Choice(name=value.replace("_", " ").title(), value=value) for value in AUTOMOD_FILTER_NAMES],
+    )
     @app_commands.describe(filter_name="Filter to reset. Omit to reset every AutoMod filter.")
     async def automod_reset(self, ctx: commands.Context, filter_name: str | None = None) -> None:
         bundle, _ = await self.check_access(ctx, "automod")

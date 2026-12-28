@@ -10,7 +10,7 @@ from discord.ext import commands
 
 from vigil.commands.base import VigilCog
 from vigil.commands.configuration.common import build_action_config, policy_help_text, policy_summary
-from vigil.core.defaults import ALL_ACTIONS, ANTINUKE_KEYS, antinuke_key
+from vigil.core.defaults import ALL_ACTIONS, ANTINUKE_KEYS, antinuke_key, PUNISHMENT_CHOICES
 from vigil.core.duration import format_duration
 from vigil.core.embeds import EmbedFactory
 from vigil.core.models import ActionConfig
@@ -101,6 +101,10 @@ class AntiNukeCommands(VigilCog):
         description="Set one anti-nuke policy: action, threshold, reset window, punishment and optional duration.",
     )
     @commands.guild_only()
+    @app_commands.choices(
+        action=[app_commands.Choice(name=value.replace("_", " ").title(), value=value) for value in ANTINUKE_KEYS],
+        punishment=[app_commands.Choice(name=value, value=value) for value in PUNISHMENT_CHOICES],
+    )
     @app_commands.describe(
         action="Action to configure: ban, kick, channel_create, channel_update, channel_delete, role_create, role_delete, webhook_create, bot_add.",
         threshold="How many actions within the window trigger the punishment (1–1000).",
@@ -133,12 +137,18 @@ class AntiNukeCommands(VigilCog):
 
     @antinuke.command(name="enable", description="Enable one anti-nuke policy or all of them.")
     @commands.guild_only()
+    @app_commands.choices(
+        action=[app_commands.Choice(name=value.replace("_", " ").title(), value=value) for value in (*ANTINUKE_KEYS, "all")],
+    )
     @app_commands.describe(action="Action to enable, or `all`.")
     async def antinuke_enable(self, ctx: commands.Context, action: str) -> None:
         await self._set_enabled(ctx, action, True)
 
     @antinuke.command(name="disable", description="Disable one anti-nuke policy or all of them.")
     @commands.guild_only()
+    @app_commands.choices(
+        action=[app_commands.Choice(name=value.replace("_", " ").title(), value=value) for value in (*ANTINUKE_KEYS, "all")],
+    )
     @app_commands.describe(action="Action to disable, or `all`.")
     async def antinuke_disable(self, ctx: commands.Context, action: str) -> None:
         await self._set_enabled(ctx, action, False)
@@ -190,6 +200,9 @@ class AntiNukeCommands(VigilCog):
 
     @antinuke.command(name="reset", description="Reset one anti-nuke policy (or all of them) to the default values.")
     @commands.guild_only()
+    @app_commands.choices(
+        action=[app_commands.Choice(name=value.replace("_", " ").title(), value=value) for value in ANTINUKE_KEYS],
+    )
     @app_commands.describe(action="Action to reset. Omit to reset every anti-nuke policy.")
     async def antinuke_reset(self, ctx: commands.Context, action: str | None = None) -> None:
         bundle, _ = await self.check_access(ctx, "antinuke")

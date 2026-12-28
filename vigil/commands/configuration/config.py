@@ -518,6 +518,7 @@ class ConfigCommands(VigilCog):
 
     @logs_group.command(name="clear", description="Clear one or both log channels.")
     @commands.guild_only()
+    @app_commands.choices(target=[app_commands.Choice(name=value.title(), value=value) for value in ("security", "moderation", "all")])
     @app_commands.describe(target="Which log channel to clear: security, moderation or all.")
     async def logs_clear(self, ctx: commands.Context, target: str) -> None:
         bundle, _ = await self.check_access(ctx, "config")
@@ -598,6 +599,10 @@ class ConfigCommands(VigilCog):
 
     @config.command(name="bypass", description="View or change default bypass groups (above-bot roles, administrators, whitelist).")
     @commands.guild_only()
+    @app_commands.choices(feature=[
+        app_commands.Choice(name=value.replace("-", " ").title(), value=value)
+        for value in ("above-bot", "administrators", "whitelist", "all")
+    ])
     @app_commands.describe(
         feature="above-bot, administrators, whitelist, or all.",
         enabled="Turn the group bypass on or off. Omit to view the current value.",

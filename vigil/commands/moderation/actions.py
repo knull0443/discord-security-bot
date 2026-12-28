@@ -13,7 +13,7 @@ from vigil.commands.base import VigilCog, clean_reason, require_bot_permissions
 from vigil.commands.moderation.common import build_moderation_embed
 from vigil.commands.targets import MemberTarget, UserTarget
 from vigil.core.duration import format_duration
-from vigil.core.errors import HierarchyError, SanctionError
+from vigil.core.errors import HierarchyError, NotFoundError, SanctionError
 from vigil.security.sanctions import audit_reason
 
 if TYPE_CHECKING:
@@ -171,7 +171,7 @@ class ModerationActions(VigilCog):
         try:
             await guild.unban(user, reason=audit_reason(f"{actor} ({actor.id}): {clean}"))
         except discord.NotFound as exc:
-            raise SanctionError(f"**{user}** is not banned in this server.") from exc
+            raise NotFoundError(f"**{user}** is not banned in this server.") from exc
         except discord.Forbidden as exc:
             raise SanctionError("I lack the **Ban Members** permission to lift bans.") from exc
         except discord.HTTPException as exc:
@@ -238,8 +238,8 @@ class ModerationActions(VigilCog):
                 response_channel_id=ctx.channel.id if ctx.interaction is None else None,
             )
             raise SanctionError(
-                f"**{user}** was banned to remove messages, but the automatic unban failed. "
-                f"Lift the ban manually with `{bundle.settings.prefix}unban {user.id}`. Details: {exc}"
+                f"**{user}** was banned to remove messages, and is still banned. "
+                f"Lift the ban manually with `{bundle.settings.prefix}unban {user.id}`."
             ) from exc
 
         case = await self.bot.moderation_repo.create_case(

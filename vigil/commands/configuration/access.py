@@ -44,6 +44,14 @@ def _mode_line(bundle: GuildBundle) -> str:
     )
 
 
+async def command_options(
+    interaction: discord.Interaction, current: str
+) -> list[app_commands.Choice[str]]:
+    query = current.strip().casefold().lstrip("/,")
+    matches = sorted(key for key in COMMAND_KEYS if query in key)
+    return [app_commands.Choice(name=key, value=key) for key in matches[:25]]
+
+
 class AccessCommands(VigilCog):
     """Owner/authorized configuration of who may use which commands."""
 
@@ -272,6 +280,7 @@ class AccessCommands(VigilCog):
     @access.command(name="view", description="Show the access overview or the access details for one command.")
     @commands.guild_only()
     @app_commands.describe(command="Optional command to inspect in detail (for example ban, config, antinuke).")
+    @app_commands.autocomplete(command=command_options)
     async def access_view(self, ctx: commands.Context, command: str | None = None) -> None:
         bundle, _ = await self.check_access(ctx, "access")
         guild = ctx.guild
@@ -290,6 +299,7 @@ class AccessCommands(VigilCog):
         user="User who receives the grant.",
         unlimited="True to ignore the anti-nuke quota for this command; False (default) shares the quota.",
     )
+    @app_commands.autocomplete(command=command_options)
     async def access_grant(
         self, ctx: commands.Context, command: str, user: discord.User, unlimited: bool = False
     ) -> None:
@@ -311,6 +321,7 @@ class AccessCommands(VigilCog):
         role="Role whose members receive the grant.",
         unlimited="True to ignore the anti-nuke quota for this command; False (default) shares the quota.",
     )
+    @app_commands.autocomplete(command=command_options)
     async def access_grantrole(
         self, ctx: commands.Context, command: str, role: discord.Role, unlimited: bool = False
     ) -> None:
@@ -329,6 +340,7 @@ class AccessCommands(VigilCog):
     @access.command(name="revoke", description="Revoke a user's grant for one command.")
     @commands.guild_only()
     @app_commands.describe(command="Command to revoke.", user="User whose grant should be removed.")
+    @app_commands.autocomplete(command=command_options)
     async def access_revoke(self, ctx: commands.Context, command: str, user: discord.User) -> None:
         bundle, _ = await self.check_access(ctx, "access")
         guild = ctx.guild
@@ -349,6 +361,7 @@ class AccessCommands(VigilCog):
     @access.command(name="revokerole", description="Revoke a role's grant for one command.")
     @commands.guild_only()
     @app_commands.describe(command="Command to revoke.", role="Role whose grant should be removed.")
+    @app_commands.autocomplete(command=command_options)
     async def access_revokerole(self, ctx: commands.Context, command: str, role: discord.Role) -> None:
         bundle, _ = await self.check_access(ctx, "access")
         guild = ctx.guild
@@ -370,12 +383,14 @@ class AccessCommands(VigilCog):
     @access.command(name="enable", description="Enable a command that was disabled in this server.")
     @commands.guild_only()
     @app_commands.describe(command="Command to enable.")
+    @app_commands.autocomplete(command=command_options)
     async def access_enable(self, ctx: commands.Context, command: str) -> None:
         await self._set_enabled(ctx, command, True)
 
     @access.command(name="disable", description="Disable a command for everyone except the server owner.")
     @commands.guild_only()
     @app_commands.describe(command="Command to disable.")
+    @app_commands.autocomplete(command=command_options)
     async def access_disable(self, ctx: commands.Context, command: str) -> None:
         await self._set_enabled(ctx, command, False)
 
@@ -429,6 +444,7 @@ class AccessCommands(VigilCog):
     @access.command(name="reset", description="Remove every grant and enable/disable override for one command.")
     @commands.guild_only()
     @app_commands.describe(command="Command whose access settings should be reset.")
+    @app_commands.autocomplete(command=command_options)
     async def access_reset(self, ctx: commands.Context, command: str) -> None:
         bundle, _ = await self.check_access(ctx, "access")
         guild = ctx.guild

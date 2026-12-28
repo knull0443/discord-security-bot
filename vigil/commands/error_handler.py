@@ -119,7 +119,7 @@ async def handle_prefix_error(bot: "VigilBot", ctx: commands.Context, error: Bas
         prefix = bot.config.peek(ctx.guild.id).settings.prefix if ctx.guild and bot.config.peek(ctx.guild.id) else bot.settings.default_prefix
         message = f"Invalid argument. Use `{prefix}help {command_name}` for usage."
     embed = EmbedFactory.base(
-        "❌ Action Failed" if expected else "❌ Something Went Wrong", message, color=theme
+        "ℹ️ Command Notice" if expected else "❌ Something Went Wrong", message, color=theme
     )
     if not expected:
         _log_unexpected(original, f"prefix command {command_name}")
@@ -141,7 +141,7 @@ async def handle_tree_error(
     if isinstance(original, commands.MissingRequiredArgument):
         message = f"Missing a required argument: `{original.param.name}`."
     embed = EmbedFactory.base(
-        "❌ Action Failed" if expected else "❌ Something Went Wrong", message, color=theme
+        "ℹ️ Command Notice" if expected else "❌ Something Went Wrong", message, color=theme
     )
     command_name = getattr(getattr(interaction, "command", None), "qualified_name", "unknown")
     if not expected:
