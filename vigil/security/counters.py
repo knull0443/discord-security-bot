@@ -11,6 +11,8 @@ import time
 from collections import deque
 from dataclasses import dataclass
 
+from vigil.constants import MAX_WINDOW_SECONDS
+
 Key = tuple[int, str, int]
 
 
@@ -90,7 +92,7 @@ class ActionMeter:
     def reset(self, guild_id: int, action: str, executor_id: int) -> None:
         self._events.pop((guild_id, action, executor_id), None)
 
-    def purge(self, older_than_seconds: float = 10800.0, now: float | None = None) -> int:
+    def purge(self, older_than_seconds: float = MAX_WINDOW_SECONDS, now: float | None = None) -> int:
         """Drop stale buckets; called by the maintenance loop."""
         ts = time.monotonic() if now is None else now
         removed = 0

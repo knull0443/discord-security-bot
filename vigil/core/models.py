@@ -66,7 +66,7 @@ class ActionConfig:
             )
         if not MIN_WINDOW_SECONDS <= int(self.window_seconds) <= MAX_WINDOW_SECONDS:
             raise ValidationError(
-                "The reset window must be between 10 seconds and 3 hours (10800s)."
+                "The reset window must be between 10 seconds and 24 hours (86400s)."
             )
         duration = int(self.duration_seconds or 0)
         if self.punishment in TEMPORARY_PUNISHMENTS:

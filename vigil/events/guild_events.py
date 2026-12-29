@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
 import discord
+
+from vigil.core.defaults import ANTINUKE_KEYS
 from discord.ext import commands
 
 from vigil.core.embeds import EmbedFactory
@@ -205,6 +207,20 @@ class GuildEvents(commands.Cog):
             )
         except Exception:
             log.exception("Channel-delete detection failed in guild %s", guild.id)
+
+    @commands.Cog.listener()
+    async def on_audit_log_entry_create(self, entry: discord.AuditLogEntry) -> None:
+        action = entry.action
+        key = {discord.AuditLogAction.ban: "ban", discord.AuditLogAction.kick: "kick"}.get(
+            action, action.name
+        )
+        if key not in ANTINUKE_KEYS or key == "bot_add":
+            return
+        target_id = getattr(entry.target, "id", None)
+        target = str(entry.target) if target_id is not None else "Unknown target"
+        await self.bot.antinuke.process_audit_entry(
+            entry.guild, key, entry, target_label=target,
+        )
 
     # ------------------------------------------------------------- role events
     @commands.Cog.listener()

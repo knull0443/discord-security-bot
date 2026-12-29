@@ -43,24 +43,28 @@ _ANTINUKE: tuple[ActionDefinition, ...] = (
         "kick", "Mass Kick", "Kicks performed by a member (manual or command).", _cfg(5, 600, PunishmentType.BAN), "antinuke"
     ),
     ActionDefinition(
-        "channel_delete", "Channel Delete", "Channels deleted by a member.", _cfg(3, 600, PunishmentType.BAN), "antinuke"
+        "channel_delete", "Channel Delete", "Channels deleted by a member.", _cfg(3, 86400, PunishmentType.BAN), "antinuke"
     ),
     ActionDefinition(
-        "channel_create", "Channel Create", "Channels created by a member.", _cfg(5, 600, PunishmentType.BAN), "antinuke"
+        "channel_create", "Channel Create", "Channels created by a member.", _cfg(5, 86400, PunishmentType.BAN), "antinuke"
     ),
     ActionDefinition(
         "channel_update", "Channel Update",
         "Channels edited by a member (name, topic, permissions/overwrites, slowmode, NSFW, category, etc.).",
-        _cfg(5, 600, PunishmentType.BAN), "antinuke",
+        _cfg(5, 86400, PunishmentType.BAN), "antinuke",
     ),
     ActionDefinition(
-        "role_delete", "Role Delete", "Roles deleted by a member.", _cfg(3, 600, PunishmentType.BAN), "antinuke"
+        "role_delete", "Role Delete", "Roles deleted by a member.", _cfg(3, 86400, PunishmentType.BAN), "antinuke"
     ),
     ActionDefinition(
-        "role_create", "Role Create", "Roles created by a member.", _cfg(5, 600, PunishmentType.BAN), "antinuke"
+        "role_create", "Role Create", "Roles created by a member.", _cfg(5, 86400, PunishmentType.BAN), "antinuke"
     ),
     ActionDefinition(
-        "webhook_create", "Webhook Create", "Webhooks created by a member.", _cfg(3, 600, PunishmentType.BAN), "antinuke"
+        "role_update", "Role Update", "Roles edited by a member.",
+        _cfg(5, 86400, PunishmentType.BAN), "antinuke",
+    ),
+    ActionDefinition(
+        "webhook_create", "Webhook Create", "Webhooks created by a member.", _cfg(3, 86400, PunishmentType.BAN), "antinuke"
     ),
     ActionDefinition(
         "bot_add", "Unauthorized Bot",
@@ -80,15 +84,15 @@ _FILTERS: tuple[ActionDefinition, ...] = (
     ),
     ActionDefinition(
         "filter_everyone", "Mass Ping", "@everyone and @here mentions.",
-        _cfg(1, 60, PunishmentType.MUTE, 600), "automod",
+        _cfg(3, 120, PunishmentType.MUTE, 600), "automod",
     ),
     ActionDefinition(
         "filter_mentions", "Mass Mentions", "Messages pinging 5 or more unique members.",
-        _cfg(1, 60, PunishmentType.MUTE, 600), "automod",
+        _cfg(3, 120, PunishmentType.MUTE, 600), "automod",
     ),
     ActionDefinition(
         "filter_spam", "Message Spam", "Rapid message bursts (5 messages within 5 seconds).",
-        _cfg(1, 60, PunishmentType.MUTE, 600), "automod",
+        _cfg(3, 60, PunishmentType.MUTE, 600), "automod",
     ),
     ActionDefinition(
         "filter_caps", "Excessive Caps", "Messages with at least 12 letters and 70% uppercase.",

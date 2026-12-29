@@ -88,9 +88,7 @@ class AntiNukeService:
         detail: str | None = None,
         claim: bool = True,
     ) -> None:
-        if claim and not self.bot.audit.claim(entry.id):
-            return
-        executor = entry.user
+        executor_id = entry.user_id
         if executor_id is None:
             return
         if self.bot.user is not None and executor_id == self.bot.user.id:
@@ -99,10 +97,14 @@ class AntiNukeService:
             return
         member = guild.get_member(executor_id)
         if member is None:
-            log.debug(
-                "Anti-nuke ignored %s in guild %s: executor %s is not a cached member",
-                action_key, guild.id, executor_id,
-            )
+            try:
+                member = await guild.fetch_member(executor_id)
+            except discord.NotFound:
+                return
+            except discord.HTTPException:
+                log.warning("Could not resolve audit actor %s in guild %s", executor_id, guild.id)
+                return
+        if claim and not self.bot.audit.claim(entry.id):
             return
         await self.process_manual_action(
             guild, action_key, member, target_label=target_label, detail=detail

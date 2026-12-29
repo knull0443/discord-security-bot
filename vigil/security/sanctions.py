@@ -43,6 +43,14 @@ class SanctionService:
             raise SanctionError(f"Unknown punishment `{punishment}`.") from exc
 
         member = target if isinstance(target, discord.Member) else guild.get_member(target.id)
+        me = guild.me
+        if member is not None and me is not None and member.top_role.position >= me.top_role.position:
+            raise SanctionError("My highest role must be above this member’s highest role to moderate them.")
+        if kind is PunishmentType.BAN and me is not None and not me.guild_permissions.ban_members:
+            raise SanctionError("I need the Ban Members permission to apply this sanction.")
+        if kind is PunishmentType.KICK and me is not None and not me.guild_permissions.kick_members:
+            raise SanctionError("I need the Kick Members permission to apply this sanction.")
+
         if kind is PunishmentType.BAN:
             try:
                 await guild.ban(target, reason=audit_reason(f"{self.bot.brand_name}: {reason}"), delete_message_seconds=0)

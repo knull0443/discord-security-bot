@@ -137,7 +137,7 @@ COMMANDS: tuple[CommandHelp, ...] = (
         examples=("antinuke set channel_delete 3 10m ban",),
         subcommands=(
             ("view", "Show every anti-nuke policy with its status, limit, window and punishment."),
-            ("set <action> <threshold> <window> <punishment> [duration]", "Set one action policy (threshold 1–1000, window 10s–3h)."),
+            ("set <action> <threshold> <window> <punishment> [duration]", "Set one action policy (threshold 1–1000, window 10s–24h)."),
             ("enable <action|all>", "Enable one policy or all of them."),
             ("disable <action|all>", "Disable one policy or all of them."),
             ("reset [action]", "Reset one policy (or all anti-nuke policies) to the defaults."),
@@ -164,7 +164,7 @@ COMMANDS: tuple[CommandHelp, ...] = (
         examples=("automod set caps 2 2m mute 5m",),
         subcommands=(
             ("view", "Show every filter with its status, trigger, limit, window and punishment."),
-            ("set <filter> <threshold> <window> <punishment> [duration]", "Set one filter policy (window 10s–3h)."),
+            ("set <filter> <threshold> <window> <punishment> [duration]", "Set one filter policy (window 10s–24h)."),
             ("enable <filter|all> / disable <filter|all>", "Enable or disable one filter or all of them."),
             ("reset [filter]", "Reset one filter (or all filters) to defaults."),
             ("domain add <domain>", "Trust a domain (subdomains included) for the External Links filter."),

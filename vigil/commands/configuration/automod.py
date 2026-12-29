@@ -146,7 +146,7 @@ class AutoModCommands(VigilCog):
     @app_commands.describe(
         filter_name="Filter to configure: invites, links, everyone, mentions, spam or caps.",
         threshold="How many matching messages within the window trigger the punishment (1–1000).",
-        window="Rolling reset window, e.g. 60s, 10m, 1h (10s–3h).",
+        window="Rolling reset window, e.g. 60s, 10m, 1h (10s–24h).",
         punishment="ban, kick, jail, mute (Muted role) or jail_mute (jail + Muted role).",
         duration="Duration for jail, mute or jail_mute, e.g. 10m, 1h, 1d (1 minute–28 days). Not used for ban/kick.",
     )
@@ -163,6 +163,8 @@ class AutoModCommands(VigilCog):
         guild = ctx.guild
         assert guild is not None
         key = filter_key(filter_name)
+        if key in {"filter_mentions", "filter_everyone"} and threshold < 2:
+            raise ValidationError("Mass mention filters require at least 2 matching messages.")
         updated = build_action_config(bundle.actions[key], threshold, window, punishment, duration)
         bundle = await self.bot.config.save_action(guild.id, key, updated)
         embed = self._filter_embed(bundle, key, "✅ AutoMod Filter Updated")

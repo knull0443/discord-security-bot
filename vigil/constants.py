@@ -39,7 +39,7 @@ DEFAULT_TIMEZONE = "UTC"
 
 # Anti-nuke limitation windows. Every action owns its own limit and window.
 MIN_WINDOW_SECONDS = 10
-MAX_WINDOW_SECONDS = 3 * 60 * 60  # 3 hours
+MAX_WINDOW_SECONDS = 24 * 60 * 60  # 24 hours
 DEFAULT_WINDOW_SECONDS = 10 * 60  # 10 minutes
 MIN_THRESHOLD = 1
 MAX_THRESHOLD = 1000

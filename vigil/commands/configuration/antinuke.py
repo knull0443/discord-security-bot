@@ -108,7 +108,7 @@ class AntiNukeCommands(VigilCog):
     @app_commands.describe(
         action="Action to configure: ban, kick, channel_create, channel_update, channel_delete, role_create, role_delete, webhook_create, bot_add.",
         threshold="How many actions within the window trigger the punishment (1–1000).",
-        window="Rolling reset window, e.g. 10m, 1h (10s–3h).",
+        window="Rolling reset window, e.g. 10m, 1h (10s–24h).",
         punishment="ban, kick, jail, mute (Muted role) or jail_mute (jail + Muted role).",
         duration="Duration for jail, mute or jail_mute, e.g. 10m, 1d (1 minute–28 days). Not used for ban/kick.",
     )
